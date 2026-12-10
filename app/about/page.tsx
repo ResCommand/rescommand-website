@@ -2,7 +2,7 @@ import { PageHero } from '@/components/ui/PageHero'
 import { Section } from '@/components/ui/Section'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { CTASection } from '@/components/ui/CTASection'
-import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder'
+import { AppShot } from '@/components/ui/AppShot'
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata = pageMetadata({
@@ -55,7 +55,7 @@ export default function AboutPage() {
               scratch-made donut shop in Charleston, South Carolina.
             </p>
             <p className="max-w-text text-body text-grey">
-              Catherine Williamson, our head baker, was juggling recipes in notebooks. The team was
+              Recipes lived in notebooks and in people&rsquo;s heads. The team was
               scattered across text messages. Prep schedules were printed yesterday, now outdated. We
               watched the chaos and decided: there has to be a better way.
             </p>
@@ -75,7 +75,11 @@ export default function AboutPage() {
               ))}
             </dl>
           </div>
-          <ImagePlaceholder label="Duffers Donuts kitchen / team" ratio="4/5" />
+          <AppShot
+            screen="today"
+            alt="ResCommand home screen: today’s batch suggestion, tasks by role and upcoming catering"
+            className="mx-auto"
+          />
         </div>
       </Section>
 

@@ -188,7 +188,7 @@ rescommand/
 ✅ Pricing table (2 tiers: Starter, Pro)
 ✅ Feature comparison (checkmarks/crosses)
 ✅ FAQ accordion
-✅ CTA: "Start Free Trial"
+✅ CTA: "Get Started"
 ```
 
 ### Demo Page (/demo/page.tsx)

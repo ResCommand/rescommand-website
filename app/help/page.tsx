@@ -25,12 +25,12 @@ const HELP: HelpGroup[] = [
       {
         question: 'How do I sign up?',
         answer:
-          'Start a free 14-day trial from the pricing page, or book a demo and we’ll get you set up. No credit card required to begin.',
+          'Pick a plan on the pricing page and create your account. You pay for the first month at sign-up and you’re in right away. Prefer to see it first? Book a demo and we’ll walk you through it.',
       },
       {
         question: 'Is there a free trial?',
         answer:
-          'Yes — every plan includes a full-feature 14-day free trial so you can run your real operation before you decide.',
+          'No. You pay for your first month when you sign up. There’s no contract and no setup fee, and you can cancel anytime. Watch the 2-minute demo or book a walkthrough if you want to see it before you buy.',
       },
       {
         question: 'What does the onboarding process look like?',

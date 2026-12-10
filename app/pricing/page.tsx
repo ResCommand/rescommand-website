@@ -8,11 +8,12 @@ import { Accordion } from '@/components/ui/Accordion'
 import { FaqJsonLd } from '@/components/seo/JsonLd'
 import { PRICING_FAQ } from '@/lib/content'
 import { pageMetadata } from '@/lib/seo'
+import { signupUrl } from '@/lib/links'
 
 export const metadata = pageMetadata({
   title: 'Pricing',
   description:
-    'Pricing that grows with you. No setup fees, no contracts, cancel anytime. Core at $99/mo, Operator at $199/mo. Try ResCommand free for 14 days.',
+    'Pricing that grows with you. No setup fees, no contracts, cancel anytime. Core at $99/mo, Operator at $199/mo.',
   path: '/pricing',
 })
 
@@ -59,9 +60,12 @@ export default function PricingPage() {
       </Section>
 
       <CTASection
-        title="Start Today. No Credit Card Required."
-        copy="Try ResCommand free for 14 days."
-        primaryLabel="Start Your Free Trial"
+        title="Start Today."
+        copy="Pick a plan, create your account, and you’re in. No contract. Cancel anytime."
+        primaryLabel="Get started"
+        primaryHref={signupUrl()}
+        secondaryLabel="Book a demo first"
+        secondaryHref="/demo"
       />
     </>
   )

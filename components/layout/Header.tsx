@@ -7,9 +7,10 @@ import { Menu, X } from 'lucide-react'
 import { PRIMARY_NAV, SITE } from '@/lib/constants'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/Button'
+import { signupUrl } from '@/lib/links'
 import { Logo } from './Logo'
 
-/** Sticky site header: wordmark, primary nav, "Log in" to the app, "Book a Demo" + mobile menu. */
+/** Sticky site header: wordmark, primary nav, "Log in" to the app, "Get started" to sign-up + mobile menu. */
 export function Header() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
@@ -51,8 +52,8 @@ export function Header() {
           <a href={SITE.appUrl} className="text-small font-medium text-signal hover:text-signal-hover">
             Log in
           </a>
-          <Button href="/demo" size="sm">
-            Book a Demo
+          <Button href={signupUrl()} size="sm">
+            Get started
           </Button>
         </div>
 
@@ -99,8 +100,8 @@ export function Header() {
               )
             })}
             <li className="pb-4 pt-5">
-              <Button href="/demo" className="w-full">
-                Book a Demo
+              <Button href={signupUrl()} className="w-full">
+                Get started
               </Button>
             </li>
           </ul>

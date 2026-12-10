@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/Button'
 import { Label } from '@/components/ui/SectionHeading'
 import type { PricingTier } from '@/lib/content'
+import { signupUrl } from '@/lib/links'
 
 interface PricingCardProps {
   tier: PricingTier
@@ -11,7 +12,7 @@ interface PricingCardProps {
  * One plan in plain ink: the price is the huge line, features sit on hairline
  * rows. Only the featured tier gets the filled blue button.
  */
-export function PricingCard({ tier, ctaHref = '/demo' }: PricingCardProps) {
+export function PricingCard({ tier, ctaHref = signupUrl(tier.plan) }: PricingCardProps) {
   return (
     <div className="flex flex-col">
       <div className="flex items-baseline gap-3">

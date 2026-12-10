@@ -7,11 +7,11 @@ export function VideoSection() {
   const videoId = process.env.NEXT_PUBLIC_YOUTUBE_DEMO_ID
 
   return (
-    <Section aria-labelledby="video-heading">
+    <Section id="video" aria-labelledby="video-heading">
       <SectionHeading
         eyebrow="See it in action"
         title={<span id="video-heading">See ResCommand in Action</span>}
-        subtitle="This is what your daily reality looks like."
+        subtitle="Two minutes, start to finish, on a real shop’s day."
       />
       <div className="mt-12 max-w-4xl">
         <DemoVideo videoId={videoId} title="ResCommand product demo" caption="Watch the 2-minute demo" />

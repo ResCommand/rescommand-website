@@ -59,7 +59,7 @@ Screenshots of every page at 390px and 1440px are in `screenshots/before/` next 
 
 ## Content flags (not changed — needs a decision)
 
-- Two of the three testimonials are placeholders: "Sample Owner" and "Sample Manager". This restyle hides them (`placeholder: true` in `lib/content.ts`); only Catherine Williamson's quote shows.
+- Two of the three testimonials are placeholders: "Sample Owner" and "Sample Manager". This restyle hides them (`placeholder: true` in `lib/content.ts`); only Kathryn Williamson's quote shows.
 - `/privacy` and `/terms` publicly say "This is placeholder legal text provided for layout purposes. Replace it ... before launch."
 - The demo video sections show "Video coming soon" (home and /demo) because no YouTube ID is set.
 - About → "The Team" says "Full team bios coming soon."

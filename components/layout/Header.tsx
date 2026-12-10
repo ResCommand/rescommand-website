@@ -38,7 +38,7 @@ export function Header() {
                   aria-current={active ? 'page' : undefined}
                   className={cn(
                     'text-small font-medium transition-colors',
-                    active ? 'text-signal' : 'text-ink hover:text-signal',
+                    active ? 'text-link underline decoration-signal decoration-2 underline-offset-8' : 'text-ink hover:text-link-hover',
                   )}
                 >
                   {item.label}
@@ -49,7 +49,7 @@ export function Header() {
         </ul>
 
         <div className="hidden items-center gap-6 md:flex">
-          <a href={SITE.appUrl} className="text-small font-medium text-signal hover:text-signal-hover">
+          <a href={SITE.appUrl} className="text-small font-medium text-link hover:text-link-hover underline decoration-signal decoration-2 underline-offset-4">
             Log in
           </a>
           <Button href={signupUrl()} size="sm">
@@ -61,7 +61,7 @@ export function Header() {
         <div className="flex items-center gap-1 md:hidden">
           <a
             href={SITE.appUrl}
-            className="inline-flex h-11 items-center px-3 text-small font-medium text-signal"
+            className="inline-flex h-11 items-center px-3 text-small font-medium text-link underline decoration-signal decoration-2 underline-offset-4"
           >
             Log in
           </a>
@@ -91,7 +91,7 @@ export function Header() {
                     aria-current={active ? 'page' : undefined}
                     className={cn(
                       'flex min-h-[52px] items-center text-body font-medium',
-                      active ? 'text-signal' : 'text-ink',
+                      active ? 'text-link underline decoration-signal decoration-2 underline-offset-8' : 'text-ink',
                     )}
                   >
                     {item.label}

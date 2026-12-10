@@ -29,6 +29,11 @@ const config: Config = {
           DEFAULT: 'var(--signal)', // Buttons, links, active nav — nothing else
           hover: 'var(--signal-hover)',
         },
+        'on-signal': 'var(--on-signal)', // Text on a filled button
+        link: {
+          DEFAULT: 'var(--link)', // Link text (underlined in the signal color)
+          hover: 'var(--link-hover)',
+        },
         danger: 'var(--danger)', // Form errors only
       },
       fontFamily: {

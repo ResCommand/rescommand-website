@@ -10,7 +10,7 @@ interface CTASectionProps {
   secondaryHref?: string
 }
 
-/** Closing call to action used at the foot of most pages: huge line, one blue button. */
+/** Closing call to action used at the foot of most pages: huge line, one filled button. */
 export function CTASection({
   title,
   copy,

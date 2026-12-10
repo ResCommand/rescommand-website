@@ -47,7 +47,7 @@ export default function PricingPage() {
           subtitle={
             <>
               Short answers below. Need more detail?{' '}
-              <a href="/help" className="text-signal hover:text-signal-hover">
+              <a href="/help" className="text-link hover:text-link-hover underline decoration-signal decoration-2 underline-offset-4">
                 Visit the Help Center
               </a>
               .

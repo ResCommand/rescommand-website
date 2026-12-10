@@ -32,7 +32,6 @@ export default function TermsPage() {
       <h2>Subscriptions and Billing</h2>
       <ul>
         <li>Paid plans are billed in advance on a recurring basis.</li>
-        <li>Free trials convert to paid plans unless cancelled before the trial ends.</li>
         <li>You may cancel at any time; cancellation takes effect at the end of the billing period.</li>
         <li>There are no setup fees or long-term contracts.</li>
       </ul>

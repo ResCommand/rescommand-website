@@ -7,6 +7,7 @@ import { Loader2 } from 'lucide-react'
 import { FormInput, FormSelect, FormTextarea } from '@/components/ui/FormField'
 import { Button } from '@/components/ui/Button'
 import { trackEvent } from '@/lib/analytics'
+import { signupUrl } from '@/lib/links'
 import {
   demoFormSchema,
   LOCATION_OPTIONS,
@@ -63,6 +64,8 @@ export function DemoForm() {
           Thanks for reaching out. Our team will email you within one business day to confirm a time
           that works for you.
         </p>
+        <p className="max-w-text text-body text-grey">Ready now? You don&rsquo;t have to wait for us.</p>
+        <Button href={signupUrl()}>Create your account</Button>
       </div>
     )
   }

@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/Button'
-import { PhoneFrame } from '@/components/ui/PhoneFrame'
+import { AppShot } from '@/components/ui/AppShot'
 import { cn } from '@/lib/utils'
 import type { FeatureItem } from '@/lib/content'
 
@@ -55,7 +55,7 @@ export function FeatureDetail({ feature, reverse: reverseProp = false }: Feature
 
       {feature.screenshot && (
         <div className={cn(reverse && 'lg:order-1')}>
-          <PhoneFrame screen={feature.screen} src={feature.screenshot} />
+          <AppShot screen={feature.screenshot} alt={`ResCommand app: ${feature.screen}`} className="mx-auto" />
         </div>
       )}
     </div>

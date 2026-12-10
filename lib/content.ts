@@ -2,34 +2,14 @@
  * Marketing content data — problems, features, pricing, testimonials, FAQs.
  * Kept here so the same source feeds the home, features, pricing, and help pages.
  */
-export interface ProblemItem {
-  title: string
-  copy: string
-}
-
-export const PROBLEMS: ProblemItem[] = [
-  {
-    title: 'Scheduling Chaos',
-    copy: 'Spreadsheets, group texts, last-minute no-shows. Your best staff is scattered across five different scheduling apps.',
-  },
-  {
-    title: 'Food Cost Bleeding',
-    copy: "You don't know if your prep is efficient. Par sheets were printed six months ago. Waste is silent — and it adds up.",
-  },
-  {
-    title: 'Compliance Invisibility',
-    copy: "Cleaning logs, SOP adherence, temperature checks — scattered across people's memories instead of a system.",
-  },
-]
-
 export interface FeatureItem {
   title: string
   short: string
   slug: string
   /** App screen to show for this feature (phone-frame screenshot). */
   screen: string
-  /** Screenshot path under /public. The phone frame stays hidden until one is added. */
-  screenshot?: string
+  /** Real app screen from /public/images/app. Nothing is shown until one exists. */
+  screenshot?: 'schedule' | 'batches' | 'checklists'
   problem: string
   solution: string
   benefit: string
@@ -42,6 +22,7 @@ export const FEATURES: FeatureItem[] = [
     short: 'Mobile-friendly schedule builder. Alerts, shifts, auto-assignments.',
     slug: 'team-scheduling',
     screen: 'Team schedule — this week',
+    screenshot: 'schedule',
     problem:
       'Schedules live in spreadsheets and group texts. Changes get lost, shifts go uncovered, and no-shows blindside you.',
     solution:
@@ -76,6 +57,7 @@ export const FEATURES: FeatureItem[] = [
     short: 'Standardized recipes, prep schedules, yield tracking.',
     slug: 'recipes-prep',
     screen: 'Prep list — today’s batches',
+    screenshot: 'batches',
     problem:
       'Recipes live in notebooks and people’s heads. Consistency depends on who showed up that morning.',
     solution:
@@ -93,6 +75,7 @@ export const FEATURES: FeatureItem[] = [
     short: 'Digital logs for cleaning, temps, SOPs. Built-in workflows.',
     slug: 'compliance',
     screen: 'Opening checklist & temp log',
+    screenshot: 'checklists',
     problem:
       'Cleaning logs and temperature checks are on clipboards — or in someone’s memory. Audits become a scramble.',
     solution:
@@ -119,13 +102,6 @@ export interface Testimonial {
 export const TESTIMONIALS: Testimonial[] = [
   {
     quote:
-      'We went from sticky notes and group texts to one place the whole team actually checks. Prep is calmer and nothing falls through the cracks.',
-    name: 'Catherine Williamson',
-    role: 'Head Baker, Duffers Donuts — Charleston, SC',
-    initials: 'CW',
-  },
-  {
-    quote:
       'I finally know my food cost without spending Sunday night in a spreadsheet. The par alerts alone paid for it.',
     name: 'Sample Owner',
     role: 'Owner-Operator, Multi-Unit Café',
@@ -142,8 +118,116 @@ export const TESTIMONIALS: Testimonial[] = [
   },
 ]
 
+/** Daily questions an owner fields, and what the app does about each. */
+export const ANSWERS = [
+  {
+    question: 'How many batches do we make today?',
+    answer:
+      'ResCommand suggests the number from your usual day, today’s catering and a buffer, then turns it into a tray plan.',
+  },
+  {
+    question: 'Who’s opening tomorrow?',
+    answer:
+      'The week’s schedule is on every phone. Change a shift and each person gets one note with what changed for them.',
+  },
+  {
+    question: 'Did anyone check the fryer oil?',
+    answer:
+      'Opening and closing checklists are tied to each role, and you can see who checked off what and when.',
+  },
+  {
+    question: 'Are we out of that again?',
+    answer:
+      'Count against your pars and low stock is flagged, so you reorder before a customer finds out for you.',
+  },
+  {
+    question: 'What’s going out for catering this week?',
+    answer:
+      'Every catering order sits in one list with its status: quoted, confirmed, invoiced, paid, delivered.',
+  },
+  {
+    question: 'How did we do yesterday?',
+    answer:
+      'Sales, tickets, average ticket and labor cost are on your home screen. No Sunday night in a spreadsheet.',
+  },
+]
+
+/** Real app screens shown on the homepage (images in /public/images/app). */
+export const SCREENS: {
+  screen: 'batches' | 'schedule' | 'checklists' | 'catering'
+  title: string
+  copy: string
+  alt: string
+}[] = [
+  {
+    screen: 'batches',
+    title: 'It tells you how many batches to make',
+    copy: 'A suggested number for today, and the trays to fill.',
+    alt: 'ResCommand production screen: donuts to make today and a tray plan by flavor',
+  },
+  {
+    screen: 'schedule',
+    title: 'Build the week in minutes',
+    copy: 'Shifts by day, time-off requests and swaps in one place.',
+    alt: 'ResCommand team schedule for the week with shifts by person',
+  },
+  {
+    screen: 'checklists',
+    title: 'Checklists tied to each role',
+    copy: 'See who checked off what, and when.',
+    alt: 'ResCommand opening checklist with tasks checked off by named staff',
+  },
+  {
+    screen: 'catering',
+    title: 'Every catering order in one place',
+    copy: 'Quoted, confirmed, invoiced and paid, at a glance.',
+    alt: 'ResCommand catering list with upcoming orders and their status',
+  },
+]
+
+/** The founder's own words. Do not edit without asking him. */
+export const FOUNDER_QUOTE = {
+  quote:
+    'I didn’t intend to build software. I just needed the right tools and the right insight to make our shop as efficient and profitable as possible.',
+  name: 'Shawn Garrison',
+  role: 'Founder, Duffers Donuts and ResCommand',
+}
+
+export const BEFORE_AFTER = [
+  { before: 'The schedule in a spreadsheet and a group text', after: 'One schedule on every phone' },
+  { before: 'Par sheets printed six months ago', after: 'Counts against par, with low stock flagged' },
+  { before: 'Recipes in a notebook and in people’s heads', after: 'Standard recipes and batch sizes anyone can follow' },
+  { before: 'Cleaning and temp logs on a clipboard', after: 'Checklists that record who did what' },
+  { before: 'Catering orders on sticky notes', after: 'Every order and its status in one list' },
+  { before: 'Sunday night adding up the week', after: 'Sales and labor cost on your home screen' },
+]
+
+/**
+ * Real numbers from Duffers Donuts for the homepage proof block, e.g.
+ * { value: '120', label: 'recipes' }. Empty until the shop supplies them:
+ * the block stays hidden rather than showing made-up figures.
+ */
+export const DUFFERS_STATS: { value: string; label: string }[] = []
+
+export const START_STEPS = [
+  {
+    title: 'Pick a plan and create your account',
+    copy: 'You pay for the first month and you’re in. No contract, no setup fee, cancel anytime.',
+  },
+  {
+    title: 'Bring what you already have',
+    copy: 'Upload your recipes and inventory sheets and the import builds them out. Stuck? We help you set it up.',
+  },
+  {
+    title: 'Add your team and publish the first schedule',
+    copy: 'Everyone gets it on their phone. Most shops are up and running within a day.',
+  },
+]
+
 export interface PricingTier {
   name: string
+  /** Plan key the app's sign-up understands (`/signup?plan=`). */
+  plan: 'core' | 'operator'
   price: string
   cadence: string
   blurb: string
@@ -158,52 +242,63 @@ export interface PricingFeatureRow {
   pro: string | boolean
 }
 
+// Keep these in step with the plans the app sells at sign-up (plan_pricings).
 export const PRICING_TIERS: PricingTier[] = [
   {
     name: 'Core',
+    plan: 'core',
     price: '$99',
     cadence: '/mo',
-    blurb: 'Everything one location needs to run like a big operation.',
-    cta: 'Start Free Trial',
+    blurb: 'Everything one shop needs to run like a big operation.',
+    cta: 'Get started',
     highlights: [
       '1 location',
       'Up to 15 team members',
-      'Scheduling, inventory, recipes & compliance',
+      'Scheduling, inventory, recipes, production sheets & SOPs',
+      'AI recipe & inventory import',
       'Email support',
     ],
   },
   {
     name: 'Operator',
+    plan: 'operator',
     price: '$199',
     cadence: '/mo',
-    blurb: 'Built for growing, multi-unit operators who need more.',
-    cta: 'Start Free Trial',
+    blurb: 'For bigger teams and operators with more than one shop.',
+    cta: 'Get started',
     featured: true,
     highlights: [
-      'Up to 3 locations',
-      'Up to 45 team members',
+      'Multiple locations',
+      'Up to 35 team members',
       'Everything in Core',
-      'API access & priority support',
+      'Social media planner',
+      'Priority support',
     ],
   },
 ]
 
 export const PRICING_COMPARISON: PricingFeatureRow[] = [
-  { label: 'Locations', starter: '1', pro: 'Up to 3' },
-  { label: 'Team Members', starter: 'Up to 15', pro: 'Up to 45' },
+  { label: 'Locations', starter: '1', pro: 'Multiple' },
+  { label: 'Team Members', starter: 'Up to 15', pro: 'Up to 35' },
   { label: 'Scheduling', starter: true, pro: true },
   { label: 'Inventory & Par', starter: true, pro: true },
-  { label: 'Recipes & Prep', starter: true, pro: true },
-  { label: 'Compliance Logs', starter: true, pro: true },
-  { label: 'API Access', starter: false, pro: true },
+  { label: 'Recipes & Production Sheets', starter: true, pro: true },
+  { label: 'SOPs & Checklists', starter: true, pro: true },
+  { label: 'AI Recipe & Inventory Import', starter: true, pro: true },
+  { label: 'Social Media Planner', starter: false, pro: true },
   { label: 'Priority Support', starter: false, pro: true },
 ]
 
 export const PRICING_FAQ = [
   {
-    question: "What's included in the free trial?",
+    question: 'Is there a free trial?',
     answer:
-      'Full access to every feature in your chosen plan for 14 days. No credit card required, no feature gates — set up your real operation and see if it fits.',
+      'No. You pay for your first month when you sign up. There is no contract and no setup fee, and you can cancel anytime. If you want to see it before you buy, watch the 2-minute demo or book a walkthrough with us.',
+  },
+  {
+    question: 'How do I get started?',
+    answer:
+      'Pick a plan, create your account, and pay for the first month. You land in your own workspace with a short setup checklist: bring in your recipes and inventory, add your team, and build your first schedule.',
   },
   {
     question: 'Can I change plans anytime?',
@@ -220,13 +315,8 @@ export const PRICING_FAQ = [
     answer: 'Never. No setup fees, no onboarding fees, no contracts. You can cancel anytime.',
   },
   {
-    question: 'What if I need more than 3 locations?',
+    question: 'What if my team is bigger than 35?',
     answer:
-      'We’ve got you. Contact us and we’ll put together a multi-unit plan sized to your group.',
-  },
-  {
-    question: 'Do you have an API?',
-    answer:
-      'Yes — API access is included on the Operator plan so you can connect ResCommand to the rest of your stack.',
+      'We’ve got you. Contact us and we’ll put together a plan sized to your group.',
   },
 ]

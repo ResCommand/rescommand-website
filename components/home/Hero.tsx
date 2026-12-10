@@ -1,16 +1,13 @@
 import { Container } from '@/components/ui/Container'
 import { Button } from '@/components/ui/Button'
 import { Label } from '@/components/ui/SectionHeading'
-import { PhoneFrame } from '@/components/ui/PhoneFrame'
-import { cn } from '@/lib/utils'
+import { AppShot } from '@/components/ui/AppShot'
+import { signupUrl } from '@/lib/links'
 
-// Faint oversized phrase behind the headline, like "Run the shift." on the app login.
+// Faint oversized phrase behind the headline, like the app login.
 const BACKDROP = ['Open to', 'close.']
 
-// App screenshot under /public for the phone frame; the frame stays hidden until one is added.
-const HERO_SCREENSHOT: string | undefined = undefined
-
-/** Homepage hero: faint layered phrase, one huge line, one sentence, one blue CTA. */
+/** Homepage hero: the outcome, the product on a phone, and a way to buy it. */
 export function Hero() {
   return (
     <section className="relative overflow-hidden">
@@ -24,33 +21,32 @@ export function Hero() {
       </p>
 
       <Container className="relative pb-20 pt-14 sm:pb-28 sm:pt-24 lg:pt-28">
-        <div className="flex flex-col items-start gap-6">
-          <Label>Built for small restaurants</Label>
-          <h1 className="max-w-5xl text-hero text-balance">
-            Everything Your Restaurant Team Needs to Run Like the Big Guys
-          </h1>
-        </div>
-
-        <div
-          className={cn(
-            'mt-8 grid items-start gap-14 lg:mt-10 lg:gap-20',
-            HERO_SCREENSHOT && 'lg:grid-cols-[minmax(0,1fr)_300px]',
-          )}
-        >
+        <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-20">
           <div className="flex flex-col items-start gap-6">
+            <Label>For donut shops, bakeries, caf&eacute;s and small restaurants</Label>
+            <h1 className="max-w-4xl text-hero text-balance">Your shop, running at its best.</h1>
             <p className="max-w-text text-body text-grey">
-              One app for scheduling, inventory, recipes, prep, and compliance. Built for small
-              restaurants. Priced for them, too.
+              ResCommand is the assistant that helps you run an efficient, profitable shop: what to
+              make, who to schedule, what to order.
             </p>
             <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-6">
-              <Button href="/demo">Book a Demo</Button>
+              <Button href={signupUrl()}>Get started</Button>
               <Button href="/demo" variant="link">
-                Watch 2-min demo
+                Book a demo
+              </Button>
+              <Button href="/#video" variant="link">
+                Watch the 2-minute demo
               </Button>
             </div>
+            <p className="text-small text-grey">From $99 a month. No contract. Cancel anytime.</p>
           </div>
 
-          <PhoneFrame screen="Home — today’s shift" src={HERO_SCREENSHOT} priority />
+          <AppShot
+            screen="home"
+            alt="ResCommand home screen on a phone: who is working today and their shifts"
+            className="mx-auto"
+            priority
+          />
         </div>
       </Container>
     </section>

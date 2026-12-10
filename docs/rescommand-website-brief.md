@@ -183,7 +183,7 @@ Headline:        "Loved by restaurant teams"
 3-column layout:
 Card 1:
 Quote:           "[Placeholder testimonial from Duffers Donuts or sample customer]"
-Attribution:     "Chef Catherine Williamson, Duffers Donuts, Charleston SC"
+Attribution:     "(real customer quote needed)"
 Avatar:          Placeholder image
 Background:      Panel Navy #071A2C
 
@@ -304,7 +304,7 @@ Subheadline:     "No setup fees. No contracts. Cancel anytime."
 | API Access | — | ✓ |
 | Priority Support | — | ✓ |
 | **Price** | **$199/mo** | **$499/mo** |
-| **CTA** | "Start Free Trial" | "Start Free Trial" |
+| **CTA** | "Get Started" | "Get Started" |
 
 **Each tier card:**
 - Panel Navy #071A2C background
@@ -317,7 +317,7 @@ Subheadline:     "No setup fees. No contracts. Cancel anytime."
 Headline:        "Questions?"
 
 Accordion items:
-- What's included in the free trial?
+- Is there a free trial? (No — pay at sign-up, cancel anytime) (No — pay at sign-up, cancel anytime)
 - Can I change plans anytime?
 - Do you offer discounts for annual billing?
 - Is there a setup fee?
@@ -329,9 +329,9 @@ Accordion items:
 
 **Final CTA:**
 ```
-Headline:        "Start Today. No Credit Card Required."
-Copy:            "Try ResCommand free for 14 days."
-Button:          "Start Your Free Trial" (Sky Blue)
+Headline:        "Start Today."
+Copy:            "Pick a plan, create your account, and you’re in. No contract. Cancel anytime."
+Button:          "Get Started" (Sky Blue)
 ```
 
 ---
@@ -497,7 +497,7 @@ Subheadline:     "ResCommand came from real restaurant chaos."
 Copy:
 "ResCommand wasn't born from a boardroom. It came from Duffers Donuts—a scratch-made donut shop in Charleston, South Carolina.
 
-Catherine Williamson, our head baker, was juggling recipes in notebooks. The team was scattered across text messages. Prep schedules were printed yesterday, now outdated. We watched the chaos and decided: there has to be a better way.
+Recipes lived in notebooks and in people's heads. The team was scattered across text messages. Prep schedules were printed yesterday, now outdated. We watched the chaos and decided: there has to be a better way.
 
 We built ResCommand as the operating system our restaurant needed. Every feature answered a real question: 'How do we stop the bleeding here?' Not features we thought restaurants should want. Features restaurants are already trying to use in ten different tools."
 
@@ -564,7 +564,7 @@ Subheadline:     "Answers to common questions about ResCommand."
 
 **Getting Started**
 - How do I sign up?
-- Is there a free trial?
+- Is there a free trial? (No — pay at sign-up, cancel anytime)
 - What does the onboarding process look like?
 - Do you offer a demo first?
 
@@ -800,7 +800,7 @@ Tracking Goals:
 
 ### CTA Copy
 - Primary: "Book a Demo" (consistent across site)
-- Secondary: "Start Free Trial," "Explore Features," "Learn More"
+- Secondary: "Get Started," "Explore Features," "Learn More"
 - Never: "Submit," "Click here," "Enter"
 
 ### Feature Descriptions

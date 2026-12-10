@@ -99,13 +99,15 @@
 }
 
 .prose-rescommand :where(a) {
-  color: var(--signal);
+  color: var(--link);
   text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
 
 .prose-rescommand :where(a):hover {
-  color: var(--signal-hover);
+  color: var(--link-hover);
 }
 
 .prose-rescommand :where(strong) {

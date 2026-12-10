@@ -10,7 +10,7 @@ interface PricingCardProps {
 
 /**
  * One plan in plain ink: the price is the huge line, features sit on hairline
- * rows. Only the featured tier gets the filled blue button.
+ * rows. Only the featured tier gets the filled accent button.
  */
 export function PricingCard({ tier, ctaHref = signupUrl(tier.plan) }: PricingCardProps) {
   return (

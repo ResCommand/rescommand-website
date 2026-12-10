@@ -30,7 +30,7 @@ export function BlogGrid({ posts }: { posts: PostMeta[] }) {
               onClick={() => setActive(category)}
               className={cn(
                 '-mb-px min-h-[44px] border-b-2 text-small font-medium transition-colors',
-                isActive ? 'border-signal text-signal' : 'border-transparent text-grey hover:text-ink',
+                isActive ? 'border-signal text-link' : 'border-transparent text-grey hover:text-ink',
               )}
             >
               {category}

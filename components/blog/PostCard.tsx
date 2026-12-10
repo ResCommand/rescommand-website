@@ -9,7 +9,7 @@ export function PostCard({ post }: { post: PostMeta }) {
     <article className="flex flex-col gap-3 border-t border-line py-6">
       <Label>{post.category}</Label>
       <h3 className="text-body font-medium leading-snug">
-        <Link href={`/blog/${post.slug}`} className="text-ink hover:text-signal">
+        <Link href={`/blog/${post.slug}`} className="text-ink hover:text-link-hover">
           {post.title}
         </Link>
       </h3>

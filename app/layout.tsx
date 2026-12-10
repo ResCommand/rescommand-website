@@ -4,6 +4,7 @@ import { Analytics } from '@vercel/analytics/react'
 import { SITE } from '@/lib/constants'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
+import { AccentPicker } from '@/components/ui/AccentPicker'
 import { GoogleAnalytics } from '@/components/seo/GoogleAnalytics'
 import { OrganizationJsonLd, SoftwareApplicationJsonLd } from '@/components/seo/JsonLd'
 import '@/styles/globals.css'
@@ -70,6 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <AccentPicker />
         <OrganizationJsonLd />
         <SoftwareApplicationJsonLd />
         <Analytics />

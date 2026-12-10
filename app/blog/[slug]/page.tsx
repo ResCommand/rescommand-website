@@ -62,7 +62,7 @@ export default function BlogPostPage({ params }: PageProps) {
             <div className="flex flex-col items-start">
               <Link
                 href="/blog"
-                className="mb-10 inline-flex min-h-[44px] items-center text-small font-medium text-signal hover:text-signal-hover"
+                className="mb-10 inline-flex min-h-[44px] items-center text-small font-medium text-link hover:text-link-hover underline decoration-signal decoration-2 underline-offset-4"
               >
                 ← Back to blog
               </Link>

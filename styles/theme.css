@@ -16,9 +16,13 @@
   --line: #e4e3dd; /* 1px hairline dividers */
   --ghost: rgba(17, 17, 17, 0.055); /* faint layered background word */
 
-  /* Signal — clickable things only */
-  --signal: #1a56db;
-  --signal-hover: #1645b0;
+  /* Signal — clickable things only. Gold by default; the on-page accent picker
+     (components/ui/AccentPicker.tsx) overrides these five while a color is being chosen. */
+  --signal: #f9ac3a; /* filled buttons, underlines, focus rings */
+  --signal-hover: #e09a34;
+  --on-signal: #111111; /* text on a filled button */
+  --link: #111111; /* link text: gold is too light to read on paper, so links are ink with a gold underline */
+  --link-hover: #7a4f00;
 
   /* Form errors */
   --danger: #b42318;

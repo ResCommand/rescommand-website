@@ -62,7 +62,7 @@ export function YouTubeEmbed({
       )}
       <span className="relative z-10 flex flex-col items-center gap-3 text-center">
         {hasVideo ? (
-          <span className="flex h-12 items-center rounded bg-signal px-6 text-[15px] font-medium text-white transition-colors group-hover:bg-signal-hover">
+          <span className="flex h-12 items-center rounded bg-signal px-6 text-[15px] font-medium text-on-signal transition-colors group-hover:bg-signal-hover">
             ▶&nbsp;&nbsp;{caption}
           </span>
         ) : (

@@ -1,4 +1,5 @@
 import { Hero } from '@/components/home/Hero'
+import { OutcomesSection } from '@/components/home/OutcomesSection'
 import { AnswersSection } from '@/components/home/AnswersSection'
 import { ScreensSection } from '@/components/home/ScreensSection'
 import { BeforeAfterSection } from '@/components/home/BeforeAfterSection'
@@ -28,9 +29,10 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <AnswersSection />
-      <ScreensSection />
+      <OutcomesSection />
       <BeforeAfterSection />
+      <ScreensSection />
+      <AnswersSection />
       <ProofSection />
       <VideoSection />
       <StartSection />

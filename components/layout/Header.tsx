@@ -21,8 +21,8 @@ export function Header() {
   }, [pathname])
 
   return (
-    <header className="sticky top-0 z-[300] border-b border-line bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/85">
-      <nav className="container-safe flex h-16 items-center justify-between gap-4" aria-label="Primary">
+    <header className="sticky top-0 z-[300] border-b border-line bg-paper/95 backdrop-blur-md supports-[backdrop-filter]:bg-paper/90">
+      <nav className="container-safe flex h-[72px] items-center justify-between gap-4 lg:h-20" aria-label="Primary">
         <Link href="/" className="flex min-h-[44px] items-center" aria-label="ResCommand home">
           <Logo />
         </Link>
@@ -37,8 +37,8 @@ export function Header() {
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'text-small font-medium transition-colors',
-                    active ? 'text-link underline decoration-signal decoration-2 underline-offset-8' : 'text-ink hover:text-link-hover',
+                    'text-[16px] font-medium transition-colors',
+                    active ? 'text-ink underline decoration-signal decoration-2 underline-offset-8' : 'text-grey hover:text-ink',
                   )}
                 >
                   {item.label}
@@ -49,7 +49,7 @@ export function Header() {
         </ul>
 
         <div className="hidden items-center gap-6 md:flex">
-          <a href={SITE.appUrl} className="text-small font-medium text-link hover:text-link-hover underline decoration-signal decoration-2 underline-offset-4">
+          <a href={SITE.appUrl} className="text-[16px] font-semibold text-ink hover:text-link-hover">
             Log in
           </a>
           <Button href={signupUrl()} size="sm">
@@ -61,7 +61,7 @@ export function Header() {
         <div className="flex items-center gap-1 md:hidden">
           <a
             href={SITE.appUrl}
-            className="inline-flex h-11 items-center px-3 text-small font-medium text-link underline decoration-signal decoration-2 underline-offset-4"
+            className="inline-flex h-11 items-center px-3 text-[16px] font-semibold text-ink"
           >
             Log in
           </a>
@@ -91,7 +91,7 @@ export function Header() {
                     aria-current={active ? 'page' : undefined}
                     className={cn(
                       'flex min-h-[52px] items-center text-body font-medium',
-                      active ? 'text-link underline decoration-signal decoration-2 underline-offset-8' : 'text-ink',
+                      active ? 'text-ink underline decoration-signal decoration-2 underline-offset-8' : 'text-ink',
                     )}
                   >
                     {item.label}

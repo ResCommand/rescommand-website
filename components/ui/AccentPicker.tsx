@@ -17,15 +17,17 @@ interface Accent {
   /** Link text and its hover: the accent itself when it is dark enough to read. */
   link: string
   linkHover: string
+  /** Eyebrow labels and the script word: the accent, or a darker shade when it is too light for white. */
+  eyebrow: string
 }
 
 const ACCENTS: Accent[] = [
-  { name: 'Seven Goats red', signal: '#74141c', hover: '#5a0f15', on: '#ffffff', link: '#74141c', linkHover: '#5a0f15' },
-  { name: 'Midnight navy', signal: '#1b2a4a', hover: '#121d35', on: '#ffffff', link: '#1b2a4a', linkHover: '#121d35' },
-  { name: 'Rust', signal: '#a3421c', hover: '#853415', on: '#ffffff', link: '#a3421c', linkHover: '#853415' },
-  { name: 'Gold', signal: '#f9ac3a', hover: '#e09a34', on: '#111111', link: '#111111', linkHover: '#7a4f00' },
-  { name: 'Petrol', signal: '#1d4b55', hover: '#153a42', on: '#ffffff', link: '#1d4b55', linkHover: '#153a42' },
-  { name: 'Espresso', signal: '#3a2a22', hover: '#2a1e18', on: '#ffffff', link: '#3a2a22', linkHover: '#2a1e18' },
+  { name: 'Seven Goats red', signal: '#74141c', hover: '#5a0f15', on: '#ffffff', link: '#74141c', linkHover: '#5a0f15', eyebrow: '#74141c' },
+  { name: 'Midnight navy', signal: '#1b2a4a', hover: '#121d35', on: '#ffffff', link: '#1b2a4a', linkHover: '#121d35', eyebrow: '#1b2a4a' },
+  { name: 'Rust', signal: '#a3421c', hover: '#853415', on: '#ffffff', link: '#a3421c', linkHover: '#853415', eyebrow: '#a3421c' },
+  { name: 'Gold', signal: '#f9ac3a', hover: '#e09a34', on: '#111111', link: '#111111', linkHover: '#7a4f00', eyebrow: '#8a5a00' },
+  { name: 'Petrol', signal: '#1d4b55', hover: '#153a42', on: '#ffffff', link: '#1d4b55', linkHover: '#153a42', eyebrow: '#1d4b55' },
+  { name: 'Espresso', signal: '#3a2a22', hover: '#2a1e18', on: '#ffffff', link: '#3a2a22', linkHover: '#2a1e18', eyebrow: '#3a2a22' },
 ]
 
 const DEFAULT_INDEX = 3 // Gold, matching styles/theme.css
@@ -38,6 +40,7 @@ function apply(accent: Accent) {
   root.setProperty('--on-signal', accent.on)
   root.setProperty('--link', accent.link)
   root.setProperty('--link-hover', accent.linkHover)
+  root.setProperty('--eyebrow', accent.eyebrow)
 }
 
 export function AccentPicker() {

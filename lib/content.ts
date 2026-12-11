@@ -118,34 +118,56 @@ export const TESTIMONIALS: Testimonial[] = [
   },
 ]
 
-/** Daily questions an owner fields, and what the app does about each. */
-export const ANSWERS = [
+/** The three outcomes under the homepage hero; the answers below are grouped by them. */
+export const OUTCOMES = [
   {
+    title: 'Make the right amount.',
+    copy: 'A suggested batch count for today from your usual day, catering and a buffer, and recipes anyone can follow.',
+  },
+  {
+    title: 'Run every shift.',
+    copy: 'The schedule on every phone, and opening and closing checklists tied to each role.',
+  },
+  {
+    title: 'Know your numbers.',
+    copy: 'Counts against par, low stock flagged, and yesterday’s sales and labor cost on your home screen.',
+  },
+] as const
+
+/** Daily questions an owner fields, and what the app does about each, grouped by outcome. */
+export const ANSWERS: { question: string; answer: string; outcome: 0 | 1 | 2 }[] = [
+  {
+    outcome: 0,
     question: 'How many batches do we make today?',
     answer:
       'ResCommand suggests the number from your usual day, today’s catering and a buffer, then turns it into a tray plan.',
   },
   {
+    outcome: 1,
     question: 'Who’s opening tomorrow?',
     answer:
       'The week’s schedule is on every phone. Change a shift and each person gets one note with what changed for them.',
   },
   {
+    outcome: 1,
     question: 'Did anyone check the fryer oil?',
     answer:
       'Opening and closing checklists are tied to each role, and you can see who checked off what and when.',
   },
   {
+    outcome: 2,
     question: 'Are we out of that again?',
     answer:
       'Count against your pars and low stock is flagged, so you reorder before a customer finds out for you.',
   },
   {
+    outcome: 0,
     question: 'What’s going out for catering this week?',
     answer:
       'Every catering order sits in one list with its status: quoted, confirmed, invoiced, paid, delivered.',
   },
   {
+    outcome: 2,
     question: 'How did we do yesterday?',
     answer:
       'Sales, tickets, average ticket and labor cost are on your home screen. No Sunday night in a spreadsheet.',
@@ -200,6 +222,16 @@ export const BEFORE_AFTER = [
   { before: 'Cleaning and temp logs on a clipboard', after: 'Checklists that record who did what' },
   { before: 'Catering orders on sticky notes', after: 'Every order and its status in one list' },
   { before: 'Sunday night adding up the week', after: 'Sales and labor cost on your home screen' },
+]
+
+/** The separate tools the before/after section strikes through. */
+export const JUGGLED_TOOLS = [
+  'Group texts',
+  'Spreadsheets',
+  'Printed par sheets',
+  'Recipe notebooks',
+  'Clipboards',
+  'Sticky notes',
 ]
 
 /**

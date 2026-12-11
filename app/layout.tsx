@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import { League_Spartan, Pacifico } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/react'
 import { SITE } from '@/lib/constants'
 import { Header } from '@/components/layout/Header'
@@ -9,11 +9,18 @@ import { GoogleAnalytics } from '@/components/seo/GoogleAnalytics'
 import { OrganizationJsonLd, SoftwareApplicationJsonLd } from '@/components/seo/JsonLd'
 import '@/styles/globals.css'
 
-// One family, two weights: 800 for the huge lines, 400/500 for everything else.
-const inter = Inter({
+// League Spartan for everything (800 for the big lines), plus one script word per headline.
+const spartan = League_Spartan({
   subsets: ['latin'],
-  weight: ['400', '500', '800'],
-  variable: '--font-inter',
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-spartan',
+  display: 'swap',
+})
+
+const pacifico = Pacifico({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-pacifico',
   display: 'swap',
 })
 
@@ -60,7 +67,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${spartan.variable} ${pacifico.variable}`}>
       <body className="min-h-screen bg-paper font-sans text-ink antialiased">
         <a
           href="#main"

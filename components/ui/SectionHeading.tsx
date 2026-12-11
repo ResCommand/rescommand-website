@@ -8,9 +8,11 @@ interface SectionHeadingProps {
   as?: 'h1' | 'h2' | 'h3'
   className?: string
   titleClassName?: string
+  /** Center the heading block, for pricing and FAQ heads. */
+  centered?: boolean
 }
 
-/** Tiny label + one huge line + one small supporting line. */
+/** Accent eyebrow + one heavy line + one lead paragraph. */
 export function SectionHeading({
   eyebrow,
   title,
@@ -18,19 +20,20 @@ export function SectionHeading({
   as: Heading = 'h2',
   className,
   titleClassName,
+  centered = false,
 }: SectionHeadingProps) {
   return (
-    <div className={cn('flex flex-col items-start gap-5', className)}>
+    <div className={cn('flex flex-col gap-4', centered ? 'items-center text-center' : 'items-start', className)}>
       {eyebrow && <Label>{eyebrow}</Label>}
-      <Heading className={cn('max-w-4xl text-balance', Heading === 'h1' ? 'text-hero' : 'text-huge', titleClassName)}>
+      <Heading className={cn('max-w-3xl text-balance', Heading === 'h1' ? 'text-hero' : 'text-huge', titleClassName)}>
         {title}
       </Heading>
-      {subtitle && <p className="max-w-text text-body text-grey">{subtitle}</p>}
+      {subtitle && <p className={cn('max-w-[60ch] text-lead text-ink-2', centered && 'mx-auto')}>{subtitle}</p>}
     </div>
   )
 }
 
-/** Tiny grey all-caps label — the only place all-caps is allowed. */
+/** Small all-caps eyebrow in the accent — the only place all-caps is allowed. */
 export function Label({ className, children }: { className?: string; children: ReactNode }) {
-  return <span className={cn('text-label font-medium uppercase text-grey', className)}>{children}</span>
+  return <span className={cn('text-label font-bold uppercase text-eyebrow', className)}>{children}</span>
 }

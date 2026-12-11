@@ -25,26 +25,24 @@ export function FeatureDetail({ feature, reverse: reverseProp = false }: Feature
       <div className={cn('flex flex-col items-start gap-6', reverse && 'lg:order-2')}>
         <h2 className="text-huge text-balance">{feature.title}</h2>
 
-        <div className="flex max-w-text flex-col gap-3 text-[15px] text-grey">
+        <div className="flex max-w-text flex-col gap-3 text-[16.5px] text-grey">
           <p>
-            <span className="font-medium text-ink">The problem: </span>
+            <span className="font-semibold text-ink">The problem: </span>
             {feature.problem}
           </p>
           <p>
-            <span className="font-medium text-ink">How we solve it: </span>
+            <span className="font-semibold text-ink">How we solve it: </span>
             {feature.solution}
           </p>
           <p>
-            <span className="font-medium text-ink">What that means for you: </span>
+            <span className="font-semibold text-ink">What that means for you: </span>
             {feature.benefit}
           </p>
         </div>
 
-        <ul className="w-full max-w-text border-b border-line">
+        <ul className="check-list flex w-full max-w-text flex-col gap-2.5 rounded-md border border-line bg-paper p-6 text-[16.5px]">
           {feature.bullets.map((bullet) => (
-            <li key={bullet} className="flex min-h-[44px] items-center border-t border-line text-[15px]">
-              {bullet}
-            </li>
+            <li key={bullet}>{bullet}</li>
           ))}
         </ul>
 

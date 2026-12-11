@@ -10,7 +10,7 @@ interface LogoProps {
  */
 export function Logo({ className }: LogoProps) {
   return (
-    <span className={cn('text-[19px] font-extrabold tracking-[-0.04em] text-ink', className)}>
+    <span className={cn('text-[24px] font-extrabold leading-none tracking-[-0.04em] text-ink optical-pad', className)}>
       ResCommand
     </span>
   )

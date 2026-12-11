@@ -14,7 +14,7 @@ export function Footer() {
           {/* Brand */}
           <div className="col-span-2 flex flex-col gap-3 lg:col-span-1">
             <Link href="/" aria-label="ResCommand home" className="self-start">
-              <Logo className="text-[22px] text-white" />
+              <Logo inverted className="h-8 sm:h-8" />
             </Link>
             <p className="max-w-xs">{SITE.tagline}</p>
           </div>

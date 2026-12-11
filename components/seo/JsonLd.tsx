@@ -18,6 +18,7 @@ export function OrganizationJsonLd() {
     '@type': 'Organization',
     name: SITE.name,
     url: SITE.url,
+    logo: `${SITE.url}/brand/rescommand-logo.png`,
     description: SITE.description,
     contactPoint: {
       '@type': 'ContactPoint',

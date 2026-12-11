@@ -21,16 +21,21 @@ interface Accent {
   eyebrow: string
 }
 
+// Bright options. Filled buttons use ink text where white would be hard to read;
+// eyebrow is a darker shade of each that still reads on white.
 const ACCENTS: Accent[] = [
-  { name: 'Seven Goats red', signal: '#74141c', hover: '#5a0f15', on: '#ffffff', link: '#74141c', linkHover: '#5a0f15', eyebrow: '#74141c' },
-  { name: 'Midnight navy', signal: '#1b2a4a', hover: '#121d35', on: '#ffffff', link: '#1b2a4a', linkHover: '#121d35', eyebrow: '#1b2a4a' },
-  { name: 'Rust', signal: '#a3421c', hover: '#853415', on: '#ffffff', link: '#a3421c', linkHover: '#853415', eyebrow: '#a3421c' },
+  { name: 'Logo red', signal: '#e0483a', hover: '#c73a2d', on: '#ffffff', link: '#111111', linkHover: '#b4342a', eyebrow: '#b4342a' },
   { name: 'Gold', signal: '#f9ac3a', hover: '#e09a34', on: '#111111', link: '#111111', linkHover: '#7a4f00', eyebrow: '#8a5a00' },
-  { name: 'Petrol', signal: '#1d4b55', hover: '#153a42', on: '#ffffff', link: '#1d4b55', linkHover: '#153a42', eyebrow: '#1d4b55' },
-  { name: 'Espresso', signal: '#3a2a22', hover: '#2a1e18', on: '#ffffff', link: '#3a2a22', linkHover: '#2a1e18', eyebrow: '#3a2a22' },
+  { name: 'Sunshine', signal: '#facc15', hover: '#eab308', on: '#111111', link: '#111111', linkHover: '#854d0e', eyebrow: '#854d0e' },
+  { name: 'Lime', signal: '#84cc16', hover: '#65a30d', on: '#111111', link: '#111111', linkHover: '#3f6212', eyebrow: '#3f6212' },
+  { name: 'Green', signal: '#22c55e', hover: '#16a34a', on: '#111111', link: '#111111', linkHover: '#15803d', eyebrow: '#15803d' },
+  { name: 'Teal', signal: '#14b8a6', hover: '#0d9488', on: '#111111', link: '#111111', linkHover: '#0f766e', eyebrow: '#0f766e' },
+  { name: 'Sky', signal: '#38bdf8', hover: '#0ea5e9', on: '#111111', link: '#111111', linkHover: '#0369a1', eyebrow: '#0369a1' },
+  { name: 'Blue', signal: '#3b82f6', hover: '#2563eb', on: '#111111', link: '#111111', linkHover: '#1d4ed8', eyebrow: '#1d4ed8' },
+  { name: 'Royal blue', signal: '#2563eb', hover: '#1d4ed8', on: '#ffffff', link: '#2563eb', linkHover: '#1d4ed8', eyebrow: '#2563eb' },
 ]
 
-const DEFAULT_INDEX = 3 // Gold, matching styles/theme.css
+const DEFAULT_INDEX = 1 // Gold, matching styles/theme.css
 const STORAGE_KEY = 'rescommand-accent'
 
 function apply(accent: Accent) {
@@ -73,7 +78,7 @@ export function AccentPicker() {
     <div
       role="group"
       aria-label="Preview accent color"
-      className="fixed bottom-4 right-4 z-[400] flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-2 text-small font-medium text-ink shadow-[0_12px_30px_rgba(17,17,17,0.18)]"
+      className="fixed bottom-3 right-3 z-[400] flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-2 sm:bottom-4 sm:right-4 sm:gap-2 sm:px-3.5 text-small font-medium text-ink shadow-[0_12px_30px_rgba(17,17,17,0.18)]"
     >
       <output className="hidden whitespace-nowrap tabular-nums sm:block">
         {current.name} {current.signal}
@@ -88,7 +93,7 @@ export function AccentPicker() {
           onClick={() => pick(i)}
           style={{ background: accent.signal }}
           className={
-            'h-7 w-7 rounded-full border-2 border-white ' +
+            'h-6 w-6 rounded-full border-2 border-white sm:h-7 sm:w-7 ' +
             (i === index ? 'shadow-[0_0_0_2px_rgb(17,17,17)]' : 'shadow-[0_0_0_1px_#e4e3dd]')
           }
         />

@@ -45,10 +45,10 @@ export function Accordion({ items, className, allowMultiple = false }: Accordion
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => toggle(index)}
-                className="flex min-h-[56px] w-full items-center justify-between gap-4 py-4 text-left text-body font-medium text-ink"
+                className="flex min-h-[60px] w-full items-center justify-between gap-5 py-5 text-left text-[1.12rem] font-semibold text-ink"
               >
                 <span>{item.question}</span>
-                <span className="w-4 flex-shrink-0 text-center text-body text-grey-light" aria-hidden="true">
+                <span className="w-5 flex-shrink-0 text-center text-[1.5rem] leading-none text-eyebrow" aria-hidden="true">
                   {isOpen ? '−' : '+'}
                 </span>
               </button>
@@ -58,7 +58,7 @@ export function Accordion({ items, className, allowMultiple = false }: Accordion
               role="region"
               aria-labelledby={buttonId}
               hidden={!isOpen}
-              className="max-w-text pb-6 text-[15px] leading-relaxed text-grey"
+              className="max-w-[66ch] pb-6 text-[16.5px] leading-relaxed text-grey"
             >
               {item.answer}
             </div>

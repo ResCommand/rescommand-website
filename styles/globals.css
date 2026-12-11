@@ -17,8 +17,8 @@
     background-color: var(--paper);
     color: var(--ink);
     font-family: var(--font-sans);
-    font-size: 17px;
-    line-height: 1.6;
+    font-size: 18px;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -30,6 +30,13 @@
   h5,
   h6 {
     color: var(--ink);
+    text-wrap: balance;
+  }
+
+  h1,
+  h2 {
+    font-weight: 800;
+    letter-spacing: -0.035em;
   }
 
   /* Focus-visible ring for keyboard users */
@@ -51,6 +58,61 @@
   .text-balance {
     text-wrap: balance;
   }
+}
+
+/* ============================================================
+   Shared marks, borrowed from The Range
+   ============================================================ */
+
+/* Accent check mark before each item */
+.check-list > li {
+  position: relative;
+  padding-left: 26px;
+}
+.check-list > li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.42em;
+  width: 11px;
+  height: 6px;
+  border-left: 2px solid var(--signal);
+  border-bottom: 2px solid var(--signal);
+  transform: rotate(-45deg);
+}
+.check-list.on-signal > li::before {
+  border-color: var(--on-signal);
+}
+
+/* Dash for "before" lists */
+.dash-list > li {
+  position: relative;
+  padding-left: 26px;
+}
+.dash-list > li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 11px;
+  height: 2px;
+  background: #c3c8d4;
+}
+
+/* The one script word in a headline */
+.script-accent {
+  font-family: var(--font-script);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 0.9em;
+  letter-spacing: -0.01em;
+  padding: 0 0.04em;
+  color: var(--eyebrow);
+}
+
+/* League Spartan sits high in its line box; this evens out pill buttons and tags */
+.optical-pad {
+  padding-top: 0.18em;
 }
 
 /* ============================================================
@@ -186,4 +248,22 @@
   .no-print {
     display: none;
   }
+}
+
+/* ============================================================
+   Night band: headings and labels flip to read on navy
+   ============================================================ */
+.night {
+  background-image: var(--night-gradient);
+}
+.night :where(h1, h2, h3) {
+  color: #ffffff;
+}
+.night .text-ink-2,
+.night .text-grey {
+  color: var(--on-night-soft);
+}
+.night .text-eyebrow {
+  /* Lightened so any picker accent, even navy, still reads on the band */
+  color: color-mix(in srgb, var(--signal) 70%, #ffffff);
 }

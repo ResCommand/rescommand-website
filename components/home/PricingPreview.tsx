@@ -7,18 +7,20 @@ import { PRICING_TIERS } from '@/lib/content'
 /** Homepage pricing teaser: two tiers + link to the full pricing page. */
 export function PricingPreview() {
   return (
-    <Section aria-labelledby="pricing-preview-heading">
+    <Section id="pricing" tone="wash" divider={false} aria-labelledby="pricing-preview-heading">
       <SectionHeading
+        centered
         eyebrow="Pricing"
-        title={<span id="pricing-preview-heading">Simple, Honest Pricing</span>}
-        subtitle="No surprise fees. Pay for what you use."
+        title={<span id="pricing-preview-heading">Simple, honest pricing.</span>}
+        subtitle="Pay for the first month when you sign up. No contract, no setup fee, cancel anytime."
       />
       <PricingTiers />
-      <div className="mt-6">
+      <p className="mx-auto mt-6 max-w-[860px] text-center text-[16.5px] text-grey">
+        <b className="font-semibold text-ink">Month to month.</b> Change plans or cancel from Billing in the app.{' '}
         <Button href="/pricing" variant="link">
           See full pricing →
         </Button>
-      </div>
+      </p>
     </Section>
   )
 }
@@ -26,7 +28,7 @@ export function PricingPreview() {
 /** The two plans side by side; shared with the pricing page. */
 export function PricingTiers() {
   return (
-    <div className="mt-14 grid gap-x-16 gap-y-14 md:grid-cols-2 lg:max-w-4xl">
+    <div className="mx-auto mt-12 grid max-w-[860px] gap-8 md:grid-cols-2 md:gap-5">
       {PRICING_TIERS.map((tier) => (
         <PricingCard key={tier.name} tier={tier} />
       ))}

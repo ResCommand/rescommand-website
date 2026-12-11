@@ -1,17 +1,22 @@
+import Image from 'next/image'
 import { cn } from '@/lib/utils'
 
 interface LogoProps {
   className?: string
+  /** White lettering (red cup kept) for dark backgrounds such as the footer. */
+  inverted?: boolean
 }
 
-/**
- * Typographic wordmark in ink, matching the app. The colored Ops Scope lockup
- * (public/brand) stays available for places outside the ink-and-paper system.
- */
-export function Logo({ className }: LogoProps) {
+/** The ResCommand script wordmark with the coffee cup. The link around it carries the accessible name. */
+export function Logo({ className, inverted = false }: LogoProps) {
   return (
-    <span className={cn('text-[19px] font-extrabold tracking-[-0.04em] text-ink', className)}>
-      ResCommand
-    </span>
+    <Image
+      src={inverted ? '/brand/rescommand-logo-white.png' : '/brand/rescommand-logo.png'}
+      alt=""
+      width={1198}
+      height={148}
+      priority={!inverted}
+      className={cn('h-7 w-auto sm:h-[34px]', className)}
+    />
   )
 }

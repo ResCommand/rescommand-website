@@ -1,11 +1,11 @@
 // tailwind.config.ts
 // ResCommand Design System - Tailwind Configuration
-// Ink on paper, one signal color. Values live in styles/theme.css.
+// White page, heavy type, one accent. Values live in styles/theme.css.
 
 import type { Config } from 'tailwindcss'
 import defaultTheme from 'tailwindcss/defaultTheme'
 
-const huge = { lineHeight: '0.95', letterSpacing: '-0.045em', fontWeight: '800' }
+const huge = { lineHeight: '1.02', letterSpacing: '-0.035em', fontWeight: '800' }
 
 const config: Config = {
   content: [
@@ -18,7 +18,12 @@ const config: Config = {
       colors: {
         // Channel form so opacity modifiers (bg-paper/90) work
         paper: 'rgb(var(--paper-rgb) / <alpha-value>)',
+        wash: 'var(--wash)',
+        night: 'var(--night)',
+        tint: { DEFAULT: 'var(--tint)', line: 'var(--tint-line)' },
         ink: 'rgb(var(--ink-rgb) / <alpha-value>)',
+        'ink-2': 'var(--ink-2)',
+        eyebrow: 'var(--eyebrow)',
         grey: {
           DEFAULT: 'var(--grey)', // Supporting text
           light: 'var(--grey-light)', // Metadata, captions
@@ -37,17 +42,19 @@ const config: Config = {
         danger: 'var(--danger)', // Form errors only
       },
       fontFamily: {
-        sans: ['var(--font-inter)', ...defaultTheme.fontFamily.sans],
+        sans: ['var(--font-spartan)', 'Avenir Next', ...defaultTheme.fontFamily.sans],
+        script: ['var(--font-pacifico)', 'Brush Script MT', 'cursive'],
       },
       fontSize: {
         // Huge lines — one per section
-        hero: ['clamp(44px, 7vw, 92px)', { ...huge, lineHeight: '0.92', letterSpacing: '-0.05em' }],
-        huge: ['clamp(40px, 5vw, 64px)', huge],
+        hero: ['clamp(2.7rem, 6.4vw, 4.8rem)', { ...huge, lineHeight: '0.98' }],
+        huge: ['clamp(2rem, 4vw, 3.1rem)', huge],
+        lead: ['1.2rem', { lineHeight: '1.5' }],
 
         // Everything else stays small
-        body: ['17px', { lineHeight: '1.6' }],
-        small: ['14px', { lineHeight: '1.55' }],
-        label: ['12px', { lineHeight: '1.4', letterSpacing: '0.08em' }],
+        body: ['18px', { lineHeight: '1.5' }],
+        small: ['15px', { lineHeight: '1.5' }],
+        label: ['12.5px', { lineHeight: '1.4', letterSpacing: '0.18em' }],
       },
       maxWidth: {
         container: '1200px',
@@ -56,6 +63,14 @@ const config: Config = {
       borderRadius: {
         DEFAULT: 'var(--radius)',
         md: 'var(--radius-md)',
+        lg: 'var(--radius-lg)',
+      },
+      boxShadow: {
+        accent: '0 8px 24px var(--shadow)',
+        phone: '0 26px 50px rgba(11, 13, 18, 0.28)',
+      },
+      backgroundImage: {
+        night: 'var(--night-gradient)',
       },
       transitionDuration: {
         DEFAULT: '150ms',
@@ -82,7 +97,7 @@ const config: Config = {
         },
         // Full-width section with generous vertical rhythm
         '.section': {
-          '@apply w-full py-20 sm:py-28 lg:py-32': {},
+          '@apply w-full py-16 sm:py-20 lg:py-24': {},
         },
       })
     },

@@ -5,9 +5,9 @@
 
 export const SITE = {
   name: 'ResCommand',
-  tagline: 'Everything a restaurant team needs to run like a big operation.',
+  tagline: 'Scheduling, inventory, recipes, and production for one shop.',
   description:
-    'ResCommand is one app for restaurant scheduling, inventory, recipes, prep, and compliance, built for small restaurants and priced for them, too.',
+    'ResCommand is the app for a single-location donut shop, bakery, or café. Scheduling, checklists, inventory counts, recipes, production, and sales and labor with your POS.',
   url: 'https://rescommand.com',
   appUrl: 'https://app.rescommand.com',
   supportEmail: 'support@rescommand.com',

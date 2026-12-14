@@ -12,7 +12,7 @@ export function Hero() {
     <section className="pt-12 sm:pt-16 lg:pt-[72px]">
       <Container className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-11">
         <div className="flex flex-col items-start gap-6 lg:pb-[72px]">
-          <Label>For donut shops, bakeries, caf&eacute;s and small restaurants</Label>
+          <Label>For donut shops, bakeries, and caf&eacute;s</Label>
           <h1 className="text-hero text-balance">
             Your shop, running at <em className="script-accent">its best.</em>
           </h1>
@@ -25,11 +25,11 @@ export function Hero() {
           </p>
           <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2.5">
             <Button href={signupUrl()}>Get started &rarr;</Button>
-            <Button href="/demo" variant="secondary">
-              Book a demo
-            </Button>
-            <Button href="/#video" variant="link" className="px-1.5">
+            <Button href="/#video" variant="secondary">
               Watch the 2-minute demo
+            </Button>
+            <Button href="/demo" variant="link" className="px-1.5">
+              Book a demo
             </Button>
           </div>
           <ul className="check-list flex flex-wrap gap-x-6 gap-y-2 text-[12.5px] font-semibold uppercase tracking-[0.14em] text-grey">

@@ -9,8 +9,8 @@ interface LogoProps {
 
 /**
  * The ResCommand script wordmark with the coffee cup. The cup is drawn as a mask
- * filled with the accent color, so it follows the accent picker; the lettering
- * stays ink (or white). Both pieces are cut from the same 148px-tall artwork, so
+ * filled with the accent color (#059669). The wordmark is #1a1a1a (or white on
+ * a dark band). Both pieces are cut from the same 148px-tall artwork, so
  * side by side at one height they line up exactly. The surrounding link carries
  * the accessible name.
  */

@@ -9,7 +9,7 @@ export interface FeatureItem {
   /** App screen to show for this feature (phone-frame screenshot). */
   screen: string
   /** Real app screen from /public/images/app. Nothing is shown until one exists. */
-  screenshot?: 'schedule' | 'batches' | 'checklists'
+  screenshot?: 'schedule' | 'batches' | 'checklists' | 'home'
   problem: string
   solution: string
   benefit: string
@@ -18,103 +18,63 @@ export interface FeatureItem {
 
 export const FEATURES: FeatureItem[] = [
   {
-    title: 'Team Scheduling',
-    short: 'Mobile-friendly schedule builder. Alerts, shifts, auto-assignments.',
-    slug: 'team-scheduling',
+    title: 'Scheduling',
+    short: 'The week’s schedule, with a note when a shift changes.',
+    slug: 'scheduling',
     screen: 'Team schedule — this week',
     screenshot: 'schedule',
     problem:
-      'Schedules live in spreadsheets and group texts. Changes get lost, shifts go uncovered, and no-shows blindside you.',
+      'The schedule lives in a spreadsheet or a group text. When a shift changes, someone still shows up for the old one.',
     solution:
-      'A drag-and-drop builder your team checks from their phones. Publish once and everyone sees their shifts instantly — with SMS alerts when anything changes.',
-    benefit: 'Your team sees their schedule the moment it changes. No more group texts, no more guessing.',
-    bullets: [
-      'Drag-and-drop shift building',
-      'SMS alerts for schedule changes',
-      'Self-service availability picking',
-      'Overtime flagging before it costs you',
-    ],
+      'You build the week in ResCommand. Change a shift and each person gets one note with what changed for them. You invite the team into the app.',
+    benefit: 'The schedule on the phone matches the one you published.',
+    bullets: ['Scheduling with shift updates', 'Team invites'],
   },
   {
-    title: 'Inventory & Par',
-    short: 'Real-time inventory levels vs. par sheets. Know what’s running low.',
-    slug: 'inventory-par',
-    screen: 'Inventory — count to par',
-    problem:
-      "Par sheets are printed and outdated. You only learn you're out of something when a customer orders it.",
-    solution:
-      'Live stock levels checked against your pars, with usage trends and low-stock alerts so you reorder at the right time — not too early, not too late.',
-    benefit: 'You always know what to order and when. Less waste, fewer 86s, tighter food cost.',
-    bullets: [
-      'Live stock levels',
-      'Par sheet comparison',
-      'Usage trending over time',
-      'Low-stock alerts',
-    ],
-  },
-  {
-    title: 'Recipes, Prep & Yield',
-    short: 'Standardized recipes, prep schedules, yield tracking.',
-    slug: 'recipes-prep',
-    screen: 'Prep list — today’s batches',
-    screenshot: 'batches',
-    problem:
-      'Recipes live in notebooks and people’s heads. Consistency depends on who showed up that morning.',
-    solution:
-      'Standardized recipes with prep schedules and yield tracking, so every batch comes out the same — no matter who is on the line.',
-    benefit: 'Consistent product every shift, and a prep plan your whole team can follow.',
-    bullets: [
-      'Standardized recipes',
-      'Prep scheduling',
-      'Yield tracking',
-      'Batch documentation',
-    ],
-  },
-  {
-    title: 'Compliance & Docs',
-    short: 'Digital logs for cleaning, temps, SOPs. Built-in workflows.',
-    slug: 'compliance',
-    screen: 'Opening checklist & temp log',
+    title: 'Checklists',
+    short: 'Opening and closing tasks by role, plus temperature logs.',
+    slug: 'checklists',
+    screen: 'Opening checklist and temperature log',
     screenshot: 'checklists',
-    problem:
-      'Cleaning logs and temperature checks are on clipboards — or in someone’s memory. Audits become a scramble.',
+    problem: 'Opening and closing tasks sit on a clipboard, or in someone’s memory.',
     solution:
-      'Digital logs for temperatures, cleaning, and SOPs with built-in workflows, so the record is captured as the work happens and you stay audit-ready.',
-    benefit: 'Walk into any inspection with a complete, timestamped record already in hand.',
-    bullets: [
-      'Temperature logs',
-      'Cleaning checklists',
-      'SOP tracking',
-      'Audit-ready documentation',
-    ],
-  },
-]
-
-export interface Testimonial {
-  quote: string
-  name: string
-  role: string
-  initials: string
-  /** Stand-in copy, not a real customer. Hidden on the site until replaced. */
-  placeholder?: boolean
-}
-
-export const TESTIMONIALS: Testimonial[] = [
-  {
-    quote:
-      'I finally know my food cost without spending Sunday night in a spreadsheet. The par alerts alone paid for it.',
-    name: 'Sample Owner',
-    role: 'Owner-Operator, Multi-Unit Café',
-    initials: 'SO',
-    placeholder: true,
+      'Checklists are tied to each role. You can see who checked off what, and when. Temperature logs sit with those checklists.',
+    benefit: 'The record has a name and a time.',
+    bullets: ['Checklists by role', 'Temperature logs'],
   },
   {
-    quote:
-      'Our last health inspection took ten minutes because every log was already there, timestamped and organized.',
-    name: 'Sample Manager',
-    role: 'General Manager, Neighborhood Bakery',
-    initials: 'SM',
-    placeholder: true,
+    title: 'Inventory and ordering',
+    short: 'Counts, an order list you can copy, and a photo import.',
+    slug: 'inventory',
+    screen: 'Inventory count and order list',
+    problem: 'The order gets built from a printed sheet, or from memory.',
+    solution:
+      'You count what you have and build an order list. Copy order puts that list on the clipboard. You can also start a count from a photo.',
+    benefit: 'The order comes from the count you just took.',
+    bullets: ['Inventory counts', 'Order lists, with Copy order', 'AI photo inventory import'],
+  },
+  {
+    title: 'Recipes and production',
+    short: 'Recipes, SOPs, a suggested make count, and catering.',
+    slug: 'recipes',
+    screen: 'Donuts to make today',
+    screenshot: 'batches',
+    problem: 'Recipes live in a notebook. What to make today depends on who is in the kitchen.',
+    solution:
+      'Recipes and SOPs are in the app. Donut production suggests how many to make today, including catering. Menu planning is there too.',
+    benefit: 'The person on the line can follow the recipe and the number for today.',
+    bullets: ['Recipes and SOPs', 'Donut production suggestions', 'Catering orders', 'Menu planning'],
+  },
+  {
+    title: 'Home',
+    short: 'Who is working, and yesterday’s sales and labor with your POS.',
+    slug: 'home',
+    screen: 'Home',
+    screenshot: 'home',
+    problem: 'Yesterday’s sales and labor live in the POS, and you add them up later.',
+    solution: 'The Home screen shows who is working, and yesterday’s sales and labor with your POS.',
+    benefit: 'You see the day without building a spreadsheet.',
+    bullets: ['Home dashboard', 'Sales and labor with your POS'],
   },
 ]
 
@@ -130,7 +90,7 @@ export const OUTCOMES = [
   },
   {
     title: 'Know your numbers.',
-    copy: 'Counts against par, low stock flagged, and yesterday’s sales and labor cost on your home screen.',
+    copy: 'Inventory counts and an order list, and yesterday’s sales and labor on your home screen, with your POS.',
   },
 ] as const
 
@@ -157,8 +117,7 @@ export const ANSWERS: { question: string; answer: string; outcome: 0 | 1 | 2 }[]
   {
     outcome: 2,
     question: 'Are we out of that again?',
-    answer:
-      'Count against your pars and low stock is flagged, so you reorder before a customer finds out for you.',
+    answer: 'You count inventory and build an order list. Copy order puts that list on the clipboard.',
   },
   {
     outcome: 0,
@@ -169,8 +128,7 @@ export const ANSWERS: { question: string; answer: string; outcome: 0 | 1 | 2 }[]
   {
     outcome: 2,
     question: 'How did we do yesterday?',
-    answer:
-      'Sales, tickets, average ticket and labor cost are on your home screen. No Sunday night in a spreadsheet.',
+    answer: 'Yesterday’s sales and labor are on your home screen, with your POS.',
   },
 ]
 
@@ -217,11 +175,11 @@ export const FOUNDER_QUOTE = {
 
 export const BEFORE_AFTER = [
   { before: 'The schedule in a spreadsheet and a group text', after: 'One schedule on every phone' },
-  { before: 'Par sheets printed six months ago', after: 'Counts against par, with low stock flagged' },
-  { before: 'Recipes in a notebook and in people’s heads', after: 'Standard recipes and batch sizes anyone can follow' },
-  { before: 'Cleaning and temp logs on a clipboard', after: 'Checklists that record who did what' },
-  { before: 'Catering orders on sticky notes', after: 'Every order and its status in one list' },
-  { before: 'Sunday night adding up the week', after: 'Sales and labor cost on your home screen' },
+  { before: 'Par sheets printed six months ago', after: 'Inventory counts and an order list you can copy' },
+  { before: 'Recipes in a notebook and in people’s heads', after: 'Recipes and SOPs anyone on the line can follow' },
+  { before: 'Cleaning and temp logs on a clipboard', after: 'Checklists and temperature logs that record who did what' },
+  { before: 'Catering orders on sticky notes', after: 'Every catering order and its status in one list' },
+  { before: 'Sunday night adding up the week', after: 'Sales and labor on your home screen, with your POS' },
 ]
 
 /** The separate tools the before/after section strikes through. */
@@ -252,7 +210,7 @@ export const START_STEPS = [
   },
   {
     title: 'Add your team and publish the first schedule',
-    copy: 'Everyone gets it on their phone. Most shops are up and running within a day.',
+    copy: 'Everyone gets it on their phone. Duffers was up and running in a day.',
   },
 ]
 
@@ -274,51 +232,70 @@ export interface PricingFeatureRow {
   pro: string | boolean
 }
 
-// Keep these in step with the plans the app sells at sign-up (plan_pricings).
+/**
+ * The only plan lists. Pricing cards, the comparison table, and the help answer
+ * all read these. Copy them onto the app sign-up cards as-is.
+ * Checked against ResCommand/rescommand (signup fallback + prisma/seed.ts, and
+ * the dashboard nav). Dropped "Dedicated account manager" and "Custom
+ * integrations" (copy only, no product). Dropped multi-location (no locations
+ * model). Social media planner is a real page and stays on Operator, as seeded.
+ */
+export const CORE_FEATURES = [
+  '1 location',
+  'Up to 15 team members',
+  'Scheduling with shift updates',
+  'Checklists by role',
+  'Inventory counts and order lists',
+  'Recipes and SOPs',
+  'Team invites',
+  'Home dashboard',
+  'Donut production suggestions and catering',
+  'Sales and labor with your POS',
+  'Temperature logs',
+  'AI photo inventory import',
+  'Menu planning',
+  'Email support',
+] as const
+
+export const OPERATOR_FEATURES = [
+  'Everything in Core',
+  'Up to 35 team members',
+  'Social media planner',
+  'Priority support',
+] as const
+
+// Prices match the plans the app sells at sign-up (plan_pricings): Core $99, Operator $199.
 export const PRICING_TIERS: PricingTier[] = [
   {
     name: 'Core',
     plan: 'core',
     price: '$99',
     cadence: '/mo',
-    blurb: 'Everything one shop needs to run like a big operation.',
+    blurb: 'For one shop.',
     cta: 'Get started',
-    highlights: [
-      '1 location',
-      'Up to 15 team members',
-      'Scheduling, inventory, recipes, production sheets & SOPs',
-      'AI recipe & inventory import',
-      'Email support',
-    ],
+    featured: true,
+    highlights: [...CORE_FEATURES],
   },
   {
     name: 'Operator',
     plan: 'operator',
     price: '$199',
     cadence: '/mo',
-    blurb: 'For bigger teams and operators with more than one shop.',
+    blurb: 'For a bigger team at one shop.',
     cta: 'Get started',
-    featured: true,
-    highlights: [
-      'Multiple locations',
-      'Up to 35 team members',
-      'Everything in Core',
-      'Social media planner',
-      'Priority support',
-    ],
+    highlights: [...OPERATOR_FEATURES],
   },
 ]
 
 export const PRICING_COMPARISON: PricingFeatureRow[] = [
-  { label: 'Locations', starter: '1', pro: 'Multiple' },
-  { label: 'Team Members', starter: 'Up to 15', pro: 'Up to 35' },
-  { label: 'Scheduling', starter: true, pro: true },
-  { label: 'Inventory & Par', starter: true, pro: true },
-  { label: 'Recipes & Production Sheets', starter: true, pro: true },
-  { label: 'SOPs & Checklists', starter: true, pro: true },
-  { label: 'AI Recipe & Inventory Import', starter: true, pro: true },
-  { label: 'Social Media Planner', starter: false, pro: true },
-  { label: 'Priority Support', starter: false, pro: true },
+  { label: 'Locations', starter: '1', pro: '1' },
+  { label: 'Team members', starter: 'Up to 15', pro: 'Up to 35' },
+  ...CORE_FEATURES.filter(
+    (item) => item !== '1 location' && item !== 'Up to 15 team members',
+  ).map((label) => ({ label, starter: true as const, pro: true as const })),
+  ...OPERATOR_FEATURES.filter(
+    (item) => item !== 'Everything in Core' && item !== 'Up to 35 team members',
+  ).map((label) => ({ label, starter: false as const, pro: true as const })),
 ]
 
 export const PRICING_FAQ = [
@@ -336,11 +313,6 @@ export const PRICING_FAQ = [
     question: 'Can I change plans anytime?',
     answer:
       'Yes. Upgrade or downgrade whenever you need to. Changes take effect on your next billing cycle and we prorate the difference.',
-  },
-  {
-    question: 'Do you offer discounts for annual billing?',
-    answer:
-      'We do — annual plans save you roughly two months versus paying monthly. Reach out and we’ll set it up.',
   },
   {
     question: 'Is there a setup fee?',

@@ -19,14 +19,18 @@
   --line: #e2e8f0; /* card borders and hairline dividers */
   --ghost: rgba(3, 7, 18, 0.05);
 
-  /* Accent. Gold by default; the on-page accent picker (components/ui/AccentPicker.tsx)
-     overrides these six while a color is being chosen. Tint and shadow follow it. */
-  --signal: #f9ac3a; /* filled buttons, check marks, focus rings */
-  --signal-hover: #e09a34;
-  --on-signal: #111111; /* text on a filled button */
-  --link: #111111; /* link text: gold is too light to read on white, so links are ink with a gold underline */
-  --link-hover: #7a4f00;
-  --eyebrow: #8a5a00; /* small uppercase labels: a darker gold that reads on white */
+  /* Accent is green #059669: filled buttons, the logo mug, check marks, focus rings,
+     underlines, and borders. Tint and shadow follow it.
+     #059669 on white is 3.77:1, short of 4.5:1 for small text, so link text stays
+     the wordmark ink and small labels use a darker green (5.48:1 on white).
+     #111111 on #059669 is 5.01:1, so button and badge text is ink, not white.
+     Hover stays dark enough to see and still clears 4.5:1 with that ink (4.70:1). */
+  --signal: #059669;
+  --signal-hover: #049160;
+  --on-signal: #111111;
+  --link: #1a1a1a;
+  --link-hover: #047857;
+  --eyebrow: #047857;
   --tint: color-mix(in srgb, var(--signal) 13%, #ffffff);
   --tint-line: color-mix(in srgb, var(--signal) 45%, #ffffff);
   --shadow: color-mix(in srgb, var(--signal) 28%, transparent);

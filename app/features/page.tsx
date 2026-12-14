@@ -8,7 +8,7 @@ import { pageMetadata } from '@/lib/seo'
 export const metadata = pageMetadata({
   title: 'Features',
   description:
-    'Scheduling, inventory & par, recipes & prep, and compliance. Every ResCommand feature was designed by restaurant operators for restaurant operators.',
+    'Scheduling with shift updates, checklists, inventory counts and order lists, recipes and SOPs, donut production and catering, and sales and labor with your POS.',
   path: '/features',
 })
 
@@ -17,8 +17,8 @@ export default function FeaturesPage() {
     <>
       <PageHero
         eyebrow="Features"
-        title="Built for the Chaos You Know"
-        subtitle="Every feature designed by restaurant operators for restaurant operators."
+        title="What the app does"
+        subtitle="Scheduling, checklists, inventory, recipes, production, and the numbers from your POS. For one shop."
       />
 
       {FEATURES.map((feature, index) => (

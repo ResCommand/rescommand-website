@@ -103,7 +103,7 @@ export function DemoForm() {
       />
 
       <FormInput
-        label="Restaurant Name"
+        label="Shop name"
         required
         autoComplete="organization"
         {...register('restaurantName')}

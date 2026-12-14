@@ -107,7 +107,7 @@
   font-size: 0.9em;
   letter-spacing: -0.01em;
   padding: 0 0.04em;
-  color: var(--eyebrow);
+  color: var(--signal);
 }
 
 /* League Spartan sits high in its line box; this evens out pill buttons and tags */
@@ -264,6 +264,6 @@
   color: var(--on-night-soft);
 }
 .night .text-eyebrow {
-  /* Lightened so any picker accent, even navy, still reads on the band */
+  /* Lightened so the green reads on the night band (small labels need 4.5:1) */
   color: color-mix(in srgb, var(--signal) 70%, #ffffff);
 }

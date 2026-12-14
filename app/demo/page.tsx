@@ -8,7 +8,7 @@ import { pageMetadata } from '@/lib/seo'
 export const metadata = pageMetadata({
   title: 'Book a Demo',
   description:
-    "Book a 20-minute ResCommand demo with our team. No pressure. See whether it's the right fit for your restaurant.",
+    'Book a 20-minute ResCommand demo. See whether it fits your shop.',
   path: '/demo',
 })
 

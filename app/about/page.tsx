@@ -12,13 +12,6 @@ export const metadata = pageMetadata({
   path: '/about',
 })
 
-const STATS = [
-  { value: '1', label: 'donut shop' },
-  { value: '4+', label: 'operations challenges solved' },
-  { value: '0', label: 'enterprise bloat' },
-  { value: '∞', label: 'sanity preserved' },
-]
-
 const PHILOSOPHY = [
   {
     title: 'Simple Doesn’t Mean Stupid',
@@ -66,14 +59,6 @@ export default function AboutPage() {
               ten different tools.
             </p>
 
-            <dl className="mt-6 max-w-text border-b border-line">
-              {STATS.map((stat) => (
-                <div key={stat.label} className="flex min-h-[48px] items-center justify-between gap-4 border-t border-line text-[15px]">
-                  <dd className="order-2 text-grey">{stat.label}</dd>
-                  <dt className="order-1 font-medium">{stat.value}</dt>
-                </div>
-              ))}
-            </dl>
           </div>
           <AppShot
             screen="today"
@@ -94,14 +79,6 @@ export default function AboutPage() {
             </div>
           ))}
         </div>
-      </Section>
-
-      {/* Team placeholder */}
-      <Section aria-labelledby="team-heading">
-        <SectionHeading
-          title={<span id="team-heading">The Team</span>}
-          subtitle="Operators, builders, and a few very serious donut tasters. Full team bios coming soon."
-        />
       </Section>
 
       <CTASection title="Ready to Stop the Chaos?" />

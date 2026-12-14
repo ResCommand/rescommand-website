@@ -36,7 +36,7 @@ function teamEmail(lead: DemoFormValues) {
   const rows: [string, string][] = [
     ['Name', `${lead.firstName} ${lead.lastName}`],
     ['Email', lead.email],
-    ['Restaurant', lead.restaurantName],
+    ['Shop', lead.restaurantName],
     ['Locations', lead.locations],
     ['Biggest pain point', lead.painPoint],
     ['Notes', lead.message || '—'],

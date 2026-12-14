@@ -2,12 +2,10 @@ import Image from 'next/image'
 import { Section } from '@/components/ui/Section'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { Button } from '@/components/ui/Button'
-import { DUFFERS_STATS, FOUNDER_QUOTE, TESTIMONIALS } from '@/lib/content'
+import { DUFFERS_STATS, FOUNDER_QUOTE } from '@/lib/content'
 
 /** Where ResCommand comes from: the shop it was built in, in that shop's own words. */
 export function ProofSection() {
-  const quote = TESTIMONIALS.find((t) => !t.placeholder)
-
   return (
     <Section divider={false} aria-labelledby="proof-heading">
       <div className="grid items-start gap-14 lg:grid-cols-2 lg:gap-20">
@@ -43,18 +41,6 @@ export function ProofSection() {
             sizes="(min-width: 1024px) 420px, 90vw"
             className="aspect-[4/5] w-full max-w-[440px] rounded-[24px] object-cover shadow-phone"
           />
-          {quote && (
-            <figure className="flex flex-col gap-5 border-t border-line pt-6">
-              <blockquote className="text-body text-ink">
-                &ldquo;{quote.quote}&rdquo;
-              </blockquote>
-              <figcaption className="text-small">
-                <span className="block font-medium text-ink">{quote.name}</span>
-                <span className="block text-grey">{quote.role}</span>
-              </figcaption>
-            </figure>
-          )}
-
           {DUFFERS_STATS.length > 0 && (
             <dl className="grid grid-cols-2 gap-x-8 border-b border-line">
               {DUFFERS_STATS.map(({ value, label }) => (

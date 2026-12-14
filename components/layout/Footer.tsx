@@ -3,7 +3,7 @@ import { FOOTER_NAV, SITE } from '@/lib/constants'
 import { Container } from '@/components/ui/Container'
 import { Logo } from './Logo'
 
-const YEAR = 2025
+const YEAR = 2026
 
 /** Night-blue footer, as on The Range: brand blurb, product/company links, contact, credit. */
 export function Footer() {

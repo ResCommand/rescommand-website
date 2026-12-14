@@ -4,6 +4,7 @@ import { CTASection } from '@/components/ui/CTASection'
 import { Accordion, type AccordionItemData } from '@/components/ui/Accordion'
 import { FaqJsonLd } from '@/components/seo/JsonLd'
 import { SITE } from '@/lib/constants'
+import { CORE_FEATURES, OPERATOR_FEATURES } from '@/lib/content'
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata = pageMetadata({
@@ -35,7 +36,7 @@ const HELP: HelpGroup[] = [
       {
         question: 'What does the onboarding process look like?',
         answer:
-          'We help you import your team, build your first schedule, and set up your pars and core logs. Most shops are up and running within a day.',
+          'We help you invite your team, build your first schedule, and set up your counts and checklists. Duffers was up and running in a day.',
       },
       {
         question: 'Do you offer a demo first?',
@@ -50,7 +51,7 @@ const HELP: HelpGroup[] = [
       {
         question: 'What’s included in each plan?',
         answer:
-          'Core covers one location and up to 15 team members. Operator covers up to 3 locations, up to 45 team members, API access, and priority support. Both include scheduling, inventory, recipes, and compliance.',
+          `Core ($99 a month): ${CORE_FEATURES.join(', ')}. Operator ($199 a month): ${OPERATOR_FEATURES.join(', ')}.`,
       },
       {
         question: 'Can I change plans anytime?',
@@ -59,7 +60,7 @@ const HELP: HelpGroup[] = [
       },
       {
         question: 'Do you offer annual discounts?',
-        answer: 'We do. Annual billing saves you roughly two months versus paying monthly.',
+        answer: 'No. Plans are billed monthly. There is no annual plan.',
       },
       {
         question: 'What happens if I cancel?',
@@ -69,7 +70,7 @@ const HELP: HelpGroup[] = [
       {
         question: 'Do you have volume discounts for multi-unit operators?',
         answer:
-          'Yes. If you run more than five locations, contact us and we’ll build a plan sized to your group.',
+          'Operator covers up to 35 team members at one shop. If your team is bigger than that, contact us.',
       },
     ],
   },
@@ -79,12 +80,12 @@ const HELP: HelpGroup[] = [
       {
         question: 'Can I import my current scheduling data?',
         answer:
-          'Yes. We help you import your team roster and existing availability during onboarding so you’re not starting from scratch.',
+          'No. You invite your team, then build the first schedule in the app.',
       },
       {
         question: 'Is ResCommand mobile-friendly?',
         answer:
-          'Completely. Your team checks schedules, logs tasks, and updates inventory right from their phones.',
+          'Yes. The schedule, checklists, and inventory counts work on a phone.',
       },
       {
         question: 'Can I set up different user permissions?',
@@ -94,12 +95,12 @@ const HELP: HelpGroup[] = [
       {
         question: 'How do I add recipes to the system?',
         answer:
-          'Add recipes with ingredients, steps, and expected yield. Attach them to prep schedules so your team knows what to make and how much.',
+          'Add recipes and SOPs. Donut production suggests how many to make today, including catering.',
       },
       {
         question: 'Can I customize par sheets?',
         answer:
-          'Yes. Set pars per item and per day-of-week, and adjust them anytime as your volume changes.',
+          'You count each item and build an order list. Copy order puts that list on the clipboard.',
       },
     ],
   },
@@ -109,11 +110,12 @@ const HELP: HelpGroup[] = [
       {
         question: 'Does ResCommand connect to other tools?',
         answer:
-          'We’re expanding integrations across POS and accounting systems. Tell us what you use and we’ll let you know where it stands.',
+          'Yesterday’s sales and labor come in with your POS. We do not connect to accounting, and a plan does not include custom integrations.',
       },
       {
         question: 'Is there an API?',
-        answer: 'Yes — API access is included on the Operator plan so you can connect ResCommand to your stack.',
+        answer:
+          'Managers can create API tokens in the app. That is not a custom integration, and it is not limited to Operator.',
       },
       {
         question: 'Can I export my data?',
